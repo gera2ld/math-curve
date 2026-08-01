@@ -1,6 +1,6 @@
 {
   "name": "math-curve",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dependency-free curve rendering to SVG and Canvas",
   "license": "MIT",
   "files": [
