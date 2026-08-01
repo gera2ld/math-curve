@@ -1,5 +1,9 @@
 # math-curve
 
+[![Open on npmx.dev](https://npmx.dev/api/registry/badge/version/math-curve)](https://npmx.dev/package/math-curve)
+[![Open on npmx.dev](https://npmx.dev/api/registry/badge/license/math-curve)](https://npmx.dev/package/math-curve)
+[![Open on npmx.dev](https://npmx.dev/api/registry/badge/size/math-curve)](https://npmx.dev/package/math-curve)
+
 Dependency-free curve rendering to SVG and Canvas.
 
 ## Usage
