@@ -4,15 +4,15 @@ export interface Evaluable {
 }
 
 export interface StandardCurve {
-  type: 'standard';
+  type: "standard";
   lineNo: number;
   expr: Evaluable;
-  orientation: 'y' | 'x';
+  orientation: "y" | "x";
   condition?: Evaluable;
 }
 
 export interface ParametricCurve {
-  type: 'parametric';
+  type: "parametric";
   lineNo: number;
   xExpr: Evaluable;
   yExpr: Evaluable;
@@ -51,8 +51,8 @@ export interface GridLabel {
   text: string;
   x: number;
   y: number;
-  align: 'center' | 'right';
-  baseline: 'top' | 'middle';
+  align: "center" | "right";
+  baseline: "top" | "middle";
 }
 
 export interface GridOutput {
@@ -61,7 +61,7 @@ export interface GridOutput {
   labels: GridLabel[];
 }
 
-import { Path } from './path';
+import { Path } from "./path";
 
 export function worldToPixel(
   wx: number,
@@ -111,7 +111,7 @@ export function curveToPath(curve: Curve, state: CurveRenderState): string {
   const path = new Path();
   const scopeBase = { ...aliasValues, PI: Math.PI, E: Math.E };
 
-  if (curve.type === 'parametric') {
+  if (curve.type === "parametric") {
     const { xExpr, yExpr, condition } = curve;
     const steps = 500;
     let started = false;
@@ -178,7 +178,7 @@ export function curveToPath(curve: Curve, state: CurveRenderState): string {
     let lastPx = NaN;
     let lastPy = NaN;
 
-    if (orientation === 'y') {
+    if (orientation === "y") {
       for (let px = 0; px < w; px++) {
         const [wx] = pixelToWorld(px, 0, viewport, w, h);
         let wy: number;
@@ -319,13 +319,13 @@ export function gridToPath(state: CurveRenderState): GridOutput {
     if (Math.abs(x) < step * 0.01) continue;
     const [px] = worldToPixel(x, 0, v, w, h);
     const labelY = Math.min(Math.max(ay + 4, 4), h - 14);
-    labels.push({ text: formatLabel(x), x: px, y: labelY, align: 'center', baseline: 'top' });
+    labels.push({ text: formatLabel(x), x: px, y: labelY, align: "center", baseline: "top" });
   }
   for (let y = yStart; y <= v.yMax; y += step) {
     if (Math.abs(y) < step * 0.01) continue;
     const [, py] = worldToPixel(0, y, v, w, h);
     const labelX = Math.max(Math.min(ax - 4, w - 4), 30);
-    labels.push({ text: formatLabel(y), x: labelX, y: py, align: 'right', baseline: 'middle' });
+    labels.push({ text: formatLabel(y), x: labelX, y: py, align: "right", baseline: "middle" });
   }
 
   return { grid: grid.toString(), axis: axis.toString(), labels };
@@ -357,7 +357,7 @@ export function renderCanvas(
     ctx.stroke(new Path2D(axis));
   }
 
-  ctx.font = '11px monospace';
+  ctx.font = "11px monospace";
   for (const label of labels) {
     ctx.fillStyle = theme.label;
     ctx.textAlign = label.align;
@@ -380,29 +380,30 @@ export function renderCanvas(
 function escapeText(text: string): string {
   return text.replace(/[&<>"']/g, (ch) => {
     switch (ch) {
-      case '&':
-        return '&amp;';
-      case '<':
-        return '&lt;';
-      case '>':
-        return '&gt;';
+      case "&":
+        return "&amp;";
+      case "<":
+        return "&lt;";
+      case ">":
+        return "&gt;";
       case '"':
-        return '&quot;';
+        return "&quot;";
       default:
-        return '&#39;';
+        return "&#39;";
     }
   });
 }
 
-function svgAnchor(align: 'center' | 'right'): string {
-  return align === 'center' ? 'middle' : 'end';
+function svgAnchor(align: "center" | "right"): string {
+  return align === "center" ? "middle" : "end";
 }
 
-function svgBaseline(baseline: 'top' | 'middle'): string {
-  return baseline === 'top' ? 'text-before-edge' : 'middle';
+function svgBaseline(baseline: "top" | "middle"): string {
+  return baseline === "top" ? "text-before-edge" : "middle";
 }
 
-export function renderSvg(el: SVGSVGElement, state: CurveRenderState): void {
+/** Render a standalone SVG document. Needs no DOM, so it also works on a server. */
+export function renderSvg(state: CurveRenderState): string {
   const { width: w, height: h, theme, curveColors, curves, activeLine } = state;
   const { grid, axis, labels } = gridToPath(state);
 
@@ -429,5 +430,5 @@ export function renderSvg(el: SVGSVGElement, state: CurveRenderState): void {
     parts.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}"/>`);
   }
 
-  el.innerHTML = parts.join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${parts.join("")}</svg>`;
 }

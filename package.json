@@ -3,6 +3,10 @@
   "version": "0.1.1",
   "description": "Dependency-free curve rendering to SVG and Canvas",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gera2ld/math-curve.git"
+  },
   "files": [
     "dist"
   ],
@@ -28,15 +32,10 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "expr-eval": "^2.0.2",
-    "oxfmt": "^0.61.0",
-    "oxlint": "^1.76.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.2.0",
-    "vitest": "^4.1.10"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/gera2ld/math-curve.git"
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   }
 }

@@ -16,11 +16,11 @@ export class Path {
   }
 
   closePath(): this {
-    this.parts.push('Z');
+    this.parts.push("Z");
     return this;
   }
 
   toString(): string {
-    return this.parts.join('');
+    return this.parts.join("");
   }
 }
